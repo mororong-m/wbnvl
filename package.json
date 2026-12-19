@@ -1,0 +1,11 @@
+{
+  "name": "wbnvl",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "cf dev",
+    "deploy": "cf deploy",
+    "db:migrate": "cf d1 migrations apply wbnvl-db"
+  }
+}
