@@ -221,11 +221,11 @@ async function handleApi(request, env, ctx) {
     }
 
     const body = await readJsonBody(request);
-    const inviteCode = String(body.inviteCode || "").trim();
-    const username = String(body.username || "").trim();
+    const inviteCode = String(body.inviteCode || "").trim().normalize("NFC");
+    const username = String(body.username || "").trim().normalize("NFC");
     const password = String(body.password || "");
 
-    const inviteOk = await safeStringEqual(inviteCode, expectedInvite);
+    const inviteOk = await safeStringEqual(inviteCode, expectedInvite.normalize("NFC"));
     if (!inviteOk) {
       return json({ error: "초대코드가 올바르지 않습니다." }, 403);
     }
